@@ -1,0 +1,630 @@
+/* ==========================================================================
+   Nonlinear EHR — global design tokens (soft clinical dashboard aesthetic)
+   Inspired by: airy off-white canvas, white elevated panels, pill controls,
+   navy primary actions, pastel accents for status/summary surfaces.
+   ========================================================================== */
+
+:root {
+  /* —— Neutrals —— */
+  --color-bg-page: #f7f8fa;
+  --color-bg-subtle: #eef1f6;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f3f5f8;
+  --color-surface-elevated: #ffffff;
+  --color-sidebar: #f6f6f4;
+  --color-border: #e8edf2;
+  --color-border-strong: #d1d9e2;
+  --color-text: #475569;
+  --color-text-strong: #1a2138;
+  --color-text-muted: #64748b;
+  --color-text-inverse: #ffffff;
+
+  /* —— Brand & actions (navy primary like reference dashboards) —— */
+  --color-primary: #1a2138;
+  --color-primary-hover: #0f1528;
+  --color-primary-muted: #eef1f5;
+  --color-accent: #4a90e2;
+  --color-accent-hover: #3b7bc9;
+  --color-accent-muted: #d0e7f5;
+  --color-focus-ring: #4a90e2;
+
+  /* —— Semantic —— */
+  --color-success: #0d8050;
+  --color-success-bg: #e6f4ee;
+  --color-warning: #b45309;
+  --color-warning-bg: #fffbeb;
+  --color-danger: #b91c1c;
+  --color-danger-bg: #fef2f2;
+  --color-info: #2563eb;
+  --color-info-bg: #eff6ff;
+
+  /* —— Pastel summary surfaces —— */
+  --color-pastel-blue: #d0e7f5;
+  --color-pastel-gold: #fde089;
+  --color-pastel-lavender: #e5d9f2;
+  --color-pastel-mint: #d1fadf;
+
+  /* —— Legacy aliases —— */
+  --bg: var(--color-bg-page);
+  --panel: var(--color-surface);
+  --paper: var(--color-surface-elevated);
+  --accent-soft: var(--color-primary-muted);
+  --accent: var(--color-primary);
+  --border: var(--color-border);
+  --text: var(--color-text);
+  --text-strong: var(--color-text-strong);
+  --muted: var(--color-text-muted);
+  --surface: var(--color-surface);
+  --ok: var(--color-success);
+  --warn: var(--color-warning);
+
+  /* —— Typography —— */
+  --font-sans: 'Inter', 'Atkinson Hyperlegible', 'Segoe UI', system-ui, sans-serif;
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-base: 1rem;
+  --font-size-md: 1.0625rem;
+  --font-size-lg: 1.25rem;
+  --font-size-xl: 1.5rem;
+  --font-size-2xl: 2.125rem;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --line-height-tight: 1.2;
+  --line-height-normal: 1.5;
+  --line-height-relaxed: 1.65;
+  --letter-spacing-caps: 0.06em;
+
+  /* —— Spacing —— */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 28px;
+  --space-8: 32px;
+  --space-9: 40px;
+  --space-10: 48px;
+
+  /* —— Radius (large, soft corners) —— */
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-xl: 28px;
+  --radius-2xl: 32px;
+  --radius-pill: 999px;
+
+  /* —— Shadows —— */
+  --shadow-xs: 0 1px 3px rgba(26, 33, 56, 0.04);
+  --shadow-sm: 0 6px 20px rgba(26, 33, 56, 0.06);
+  --shadow-md: 0 14px 40px rgba(26, 33, 56, 0.08);
+  --shadow-lg: 0 24px 56px rgba(26, 33, 56, 0.1);
+  --shadow-focus: 0 0 0 3px color-mix(in srgb, var(--color-focus-ring) 30%, transparent);
+
+  /* —— Motion —— */
+  --ease-standard: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --duration-fast: 140ms;
+  --duration-normal: 200ms;
+
+  /* —— Components —— */
+  --btn-height: 42px;
+  --btn-height-sm: 38px;
+  --input-height: 44px;
+  --card-padding: var(--space-6);
+  --sidebar-width: 268px;
+  --right-rail-width: 360px;
+  --page-max-width: 1240px;
+
+  font-family: var(--font-sans);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-normal);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--color-text);
+  background-color: var(--color-bg-page);
+  background-image:
+    radial-gradient(ellipse 90% 70% at 0% -10%, color-mix(in srgb, var(--color-pastel-blue) 55%, transparent), transparent 58%),
+    radial-gradient(ellipse 80% 55% at 100% 0%, color-mix(in srgb, var(--color-pastel-lavender) 45%, transparent), transparent 52%),
+    radial-gradient(ellipse 60% 40% at 50% 100%, color-mix(in srgb, var(--color-pastel-mint) 25%, transparent), transparent 55%),
+    linear-gradient(180deg, #f8faff 0%, var(--color-bg-page) 45%, #f9f7fc 100%);
+  background-attachment: fixed;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  color: var(--color-text-strong);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-tight);
+  letter-spacing: -0.02em;
+}
+
+h1 {
+  font-size: var(--font-size-2xl);
+}
+
+h2 {
+  font-size: var(--font-size-xl);
+}
+
+h3 {
+  font-size: var(--font-size-lg);
+}
+
+/* —— Cards —— */
+.card {
+  background: var(--color-surface-elevated);
+  border: 1px solid color-mix(in srgb, var(--color-border) 80%, transparent);
+  border-radius: var(--radius-xl);
+  padding: var(--card-padding);
+  box-shadow: var(--shadow-sm);
+}
+
+.card h2 {
+  margin: 0 0 var(--space-3);
+  font-size: var(--font-size-lg);
+}
+
+/* —— Buttons —— */
+.soft-btn,
+.link-btn,
+.primary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: var(--btn-height-sm);
+  padding: var(--space-2) var(--space-5);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  color: var(--color-text-strong);
+  font: inherit;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.2;
+  cursor: pointer;
+  box-shadow: var(--shadow-xs);
+  transition:
+    background var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard),
+    box-shadow var(--duration-fast) var(--ease-standard),
+    transform var(--duration-fast) var(--ease-standard);
+}
+
+.soft-btn:hover,
+.link-btn:hover {
+  background: var(--color-surface-muted);
+  border-color: var(--color-border-strong);
+}
+
+.soft-btn:focus-visible,
+.link-btn:focus-visible,
+.primary-btn:focus-visible {
+  outline: none;
+  box-shadow: var(--shadow-focus);
+}
+
+.soft-btn:active,
+.link-btn:active,
+.primary-btn:active {
+  transform: scale(0.98);
+}
+
+.soft-btn.primary-btn,
+.primary-btn {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-text-inverse);
+  font-weight: var(--font-weight-semibold);
+  box-shadow: 0 4px 14px rgba(26, 33, 56, 0.18);
+}
+
+.soft-btn.primary-btn:hover,
+.primary-btn:hover {
+  background: var(--color-primary-hover);
+  border-color: var(--color-primary-hover);
+}
+
+.link-btn {
+  text-align: left;
+  background: transparent;
+  box-shadow: none;
+  border-color: transparent;
+}
+
+.link-btn:hover {
+  background: var(--color-surface-muted);
+  border-color: var(--color-border);
+}
+
+.link-btn.active {
+  background: var(--color-primary-muted);
+  font-weight: var(--font-weight-semibold);
+}
+
+/* —— Inputs —— */
+.text-input,
+.text-area,
+select.text-input {
+  width: 100%;
+  min-height: var(--input-height);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  padding: var(--space-2) var(--space-4);
+  font: inherit;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-strong);
+  box-shadow: var(--shadow-xs);
+  transition:
+    border-color var(--duration-fast) var(--ease-standard),
+    box-shadow var(--duration-fast) var(--ease-standard);
+}
+
+.text-area {
+  min-height: 150px;
+  resize: vertical;
+  line-height: var(--line-height-relaxed);
+  border-radius: var(--radius-lg);
+}
+
+.text-input:hover,
+.text-area:hover,
+select.text-input:hover {
+  border-color: var(--color-border-strong);
+}
+
+.text-input:focus-visible,
+.text-area:focus-visible,
+select.text-input:focus-visible {
+  outline: none;
+  border-color: var(--color-accent);
+  box-shadow: var(--shadow-focus);
+}
+
+.field-help {
+  margin: 0 0 var(--space-3);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-relaxed);
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: var(--letter-spacing-caps);
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+  margin: 0 0 var(--space-2);
+  font-weight: var(--font-weight-semibold);
+}
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: color-mix(in srgb, var(--color-primary) 40%, transparent);
+  display: grid;
+  place-items: center;
+  padding: var(--space-4);
+  backdrop-filter: blur(8px);
+}
+
+.modal-card {
+  width: min(560px, 100%);
+  max-height: min(90vh, 720px);
+  overflow: auto;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-2xl);
+  padding: var(--space-6);
+  box-shadow: var(--shadow-lg);
+}
+
+.status-banner {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  padding: var(--space-2) var(--space-4);
+  background: var(--color-surface);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  box-shadow: var(--shadow-xs);
+}
+
+/* ==========================================================================
+   Reusable component classes (the shared "component system").
+   Use these across pages instead of duplicating styles.
+   ========================================================================== */
+
+/* —— Card variants —— */
+.card.compact {
+  padding: var(--space-4);
+  border-radius: var(--radius-lg);
+}
+
+.card.is-interactive {
+  cursor: pointer;
+  transition:
+    box-shadow var(--duration-fast) var(--ease-standard),
+    transform var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard);
+}
+
+.card.is-interactive:hover {
+  box-shadow: var(--shadow-md);
+  border-color: var(--color-border-strong);
+}
+
+/* Metric card — bold number + label + optional delta chip */
+.metric-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-5);
+  border-radius: var(--radius-xl);
+  background: var(--color-surface-elevated);
+  border: 1px solid color-mix(in srgb, var(--color-border) 80%, transparent);
+  box-shadow: var(--shadow-sm);
+}
+
+.metric-card .metric-label {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-muted);
+}
+
+.metric-card .metric-value {
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--color-text-strong);
+}
+
+.metric-card--gold {
+  background: color-mix(in srgb, var(--color-pastel-gold) 42%, white);
+  border-color: transparent;
+}
+.metric-card--blue {
+  background: color-mix(in srgb, var(--color-pastel-blue) 52%, white);
+  border-color: transparent;
+}
+.metric-card--lavender {
+  background: color-mix(in srgb, var(--color-pastel-lavender) 48%, white);
+  border-color: transparent;
+}
+.metric-card--mint {
+  background: color-mix(in srgb, var(--color-pastel-mint) 50%, white);
+  border-color: transparent;
+}
+
+.metric-delta {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  align-self: flex-start;
+  padding: 2px 9px;
+  border-radius: var(--radius-pill);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+}
+.metric-delta--up {
+  background: var(--color-success-bg);
+  color: var(--color-success);
+}
+.metric-delta--down {
+  background: var(--color-danger-bg);
+  color: var(--color-danger);
+}
+
+/* —— Page header —— */
+.page-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+
+.page-header .page-header-title {
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: -0.03em;
+  line-height: var(--line-height-tight);
+  color: var(--color-text-strong);
+  margin: 0;
+}
+
+.page-header .page-header-sub {
+  margin: var(--space-2) 0 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-md);
+  line-height: var(--line-height-relaxed);
+}
+
+.page-header-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* —— Section header —— */
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.section-header h2,
+.section-header h3 {
+  margin: 0;
+}
+
+.section-header .section-eyebrow {
+  font-size: var(--font-size-xs);
+  text-transform: uppercase;
+  letter-spacing: var(--letter-spacing-caps);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-muted);
+}
+
+/* —— Right rail —— */
+.right-rail {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  width: 100%;
+}
+
+.right-rail-card {
+  background: var(--color-surface-elevated);
+  border: 1px solid color-mix(in srgb, var(--color-border) 80%, transparent);
+  border-radius: var(--radius-xl);
+  padding: var(--space-5);
+  box-shadow: var(--shadow-sm);
+}
+
+.right-rail-card .right-rail-title {
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-strong);
+  margin: 0 0 var(--space-3);
+}
+
+/* —— Status pills —— */
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px 4px 9px;
+  border-radius: var(--radius-pill);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.2;
+  white-space: nowrap;
+  background: var(--color-surface-muted);
+  color: var(--color-text);
+}
+
+.status-pill::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: var(--radius-pill);
+  background: currentColor;
+  flex: none;
+}
+
+.status-pill--success {
+  background: var(--color-success-bg);
+  color: var(--color-success);
+}
+.status-pill--warning {
+  background: var(--color-warning-bg);
+  color: var(--color-warning);
+}
+.status-pill--danger {
+  background: var(--color-danger-bg);
+  color: var(--color-danger);
+}
+.status-pill--info {
+  background: var(--color-info-bg);
+  color: var(--color-info);
+}
+.status-pill--neutral {
+  background: var(--color-surface-muted);
+  color: var(--color-text-muted);
+}
+
+/* —— Button variants —— */
+.btn-ghost {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+.btn-ghost:hover {
+  background: var(--color-surface-muted);
+  border-color: var(--color-border);
+}
+
+.soft-btn.btn-danger,
+.btn-danger {
+  background: var(--color-danger-bg);
+  border-color: color-mix(in srgb, var(--color-danger) 30%, transparent);
+  color: var(--color-danger);
+  box-shadow: none;
+}
+.soft-btn.btn-danger:hover,
+.btn-danger:hover {
+  background: color-mix(in srgb, var(--color-danger) 14%, white);
+  border-color: color-mix(in srgb, var(--color-danger) 45%, transparent);
+}
+
+/* —— Data list (clean rows) —— */
+.data-list {
+  display: flex;
+  flex-direction: column;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.data-list-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--color-border);
+}
+.data-list-row:last-child {
+  border-bottom: 0;
+}
+
+/* —— Empty state —— */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--space-2);
+  padding: var(--space-8) var(--space-5);
+  color: var(--color-text-muted);
+}
+
+.empty-state .empty-state-title {
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-strong);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

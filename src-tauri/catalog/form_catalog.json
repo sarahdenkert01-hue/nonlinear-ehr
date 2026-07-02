@@ -1,0 +1,453 @@
+{
+  "templates": [
+    {
+      "id": "00000001-0000-4000-8000-000000000001",
+      "slug": "consent_for_treatment",
+      "title": "Consent for treatment",
+      "category": "Consent",
+      "description": "General informed consent acknowledging voluntary participation, risks and benefits discussed, and agreement to treatment.",
+      "is_required": true,
+      "content": {
+        "disclaimer": "Draft template — review and customize before clinical/legal use. This app does not provide legal compliance or jurisdiction-specific language.",
+        "meta": { "estimated_minutes": 8 },
+        "placeholders": { "practice_logo": true, "therapist_info": true, "signature_area": true, "footer_disclaimer": true, "contact_details": true },
+        "sections": [
+          {
+            "id": "sec_consent",
+            "title": "Informed consent",
+            "description": "Please read and complete every item before signing.",
+            "fields": [
+              { "id": "f_name", "type": "short_text", "label": "Client name (print)", "required": true },
+              { "id": "f_dob", "type": "date", "label": "Date of birth", "required": true },
+              { "id": "f_discuss", "type": "checkbox", "label": "Risks, benefits, and alternatives to treatment have been explained to me.", "required": true },
+              { "id": "f_voluntary", "type": "checkbox", "label": "I understand I may withdraw consent at any time.", "required": true },
+              { "id": "f_ack", "type": "signature_ack", "label": "I consent to treatment as described in my treatment plan and intake materials.", "required": true }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "00000001-0000-4000-8000-000000000002",
+      "slug": "hipaa_acknowledgement",
+      "title": "HIPAA acknowledgement",
+      "category": "Privacy / HIPAA",
+      "description": "Acknowledgement of receipt of the Notice of Privacy Practices and how protected health information may be used.",
+      "is_required": true,
+      "content": {
+        "disclaimer": "Draft template — review and customize before clinical/legal use.",
+        "meta": { "estimated_minutes": 5 },
+        "placeholders": { "practice_logo": true, "therapist_info": true, "signature_area": true, "footer_disclaimer": true, "contact_details": true },
+        "sections": [
+          {
+            "id": "sec_hipaa",
+            "title": "Privacy practices",
+            "description": "",
+            "fields": [
+              { "id": "f_nopp", "type": "checkbox", "label": "I received a copy of the Notice of Privacy Practices (or was offered electronic access).", "required": true },
+              { "id": "f_quest", "type": "long_text", "label": "Questions for your clinician (optional)", "required": false },
+              { "id": "f_ack", "type": "signature_ack", "label": "I acknowledge the above.", "required": true }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "00000001-0000-4000-8000-000000000003",
+      "slug": "telehealth_consent",
+      "title": "Telehealth consent",
+      "category": "Telehealth",
+      "description": "Consent to receive services via telehealth, including technology limits, privacy in your chosen location, and emergency planning.",
+      "is_required": true,
+      "content": {
+        "disclaimer": "Draft template — review and customize before clinical/legal use.",
+        "meta": { "estimated_minutes": 7 },
+        "placeholders": { "practice_logo": true, "therapist_info": true, "signature_area": true, "footer_disclaimer": true, "contact_details": true },
+        "sections": [
+          {
+            "id": "sec_th",
+            "title": "Telehealth agreement",
+            "description": "",
+            "fields": [
+              { "id": "f_loc", "type": "short_text", "label": "State / location where you will usually attend sessions", "required": true },
+              { "id": "f_priv", "type": "checkbox", "label": "I will attend from a private location unless we agree otherwise.", "required": true },
+              { "id": "f_em", "type": "checkbox", "label": "I understand what to do in a mental health emergency (911 or local crisis).", "required": true },
+              { "id": "f_ack", "type": "signature_ack", "label": "I consent to telehealth services.", "required": true }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "00000001-0000-4000-8000-000000000004",
+      "slug": "ai_disclosure_consent",
+      "title": "AI disclosure / consent",
+      "category": "AI Disclosure",
+      "description": "Disclosure when documentation or administrative workflows may involve AI tools, and optional consent to stated uses.",
+      "is_required": false,
+      "content": {
+        "disclaimer": "Draft template — review and customize before clinical/legal use.",
+        "meta": { "estimated_minutes": 6 },
+        "placeholders": { "practice_logo": true, "therapist_info": true, "signature_area": true, "footer_disclaimer": true, "contact_details": false },
+        "sections": [
+          {
+            "id": "sec_ai",
+            "title": "AI-assisted documentation",
+            "description": "",
+            "fields": [
+              { "id": "f_use", "type": "long_text", "label": "How AI may be used in this practice (clinician: customize this prompt text)", "required": false },
+              { "id": "f_ok", "type": "yes_no", "label": "I consent to the uses described above.", "required": true },
+              { "id": "f_ack", "type": "signature_ack", "label": "I acknowledge this disclosure.", "required": true }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "00000001-0000-4000-8000-000000000005",
+      "slug": "payment_card_authorization",
+      "title": "Credit / debit authorization",
+      "category": "Billing / Payment",
+      "description": "Authorization to keep a card on file and charge according to your posted financial policies.",
+      "is_required": false,
+      "content": {
+        "disclaimer": "Draft template — review and customize before clinical/legal use.",
+        "meta": { "estimated_minutes": 5 },
+        "placeholders": { "practice_logo": true, "therapist_info": true, "signature_area": true, "footer_disclaimer": true, "contact_details": true },
+        "sections": [
+          {
+            "id": "sec_pay",
+            "title": "Payment authorization",
+            "description": "Card details are typically collected securely outside this form in your billing system.",
+            "fields": [
+              { "id": "f_name", "type": "short_text", "label": "Name on account", "required": true },
+              { "id": "f_auth", "type": "checkbox", "label": "I authorize charges per the practice fee schedule and cancellation policy I received.", "required": true },
+              { "id": "f_ack", "type": "signature_ack", "label": "I authorize the above.", "required": true }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "00000001-0000-4000-8000-000000000006",
+      "slug": "demographics",
+      "title": "Demographics",
+      "category": "Demographics",
+      "description": "Basic demographic and contact information for your chart.",
+      "is_required": false,
+      "content": {
+        "disclaimer": "Draft template — review and customize before clinical/legal use.",
+        "meta": { "estimated_minutes": 10 },
+        "placeholders": { "practice_logo": false, "therapist_info": false, "signature_area": false, "footer_disclaimer": false, "contact_details": false },
+        "sections": [
+          {
+            "id": "sec_demo",
+            "title": "About you",
+            "description": "",
+            "fields": [
+              { "id": "f_pref", "type": "short_text", "label": "Preferred name", "required": false },
+              { "id": "f_pron", "type": "short_text", "label": "Pronouns", "required": false },
+              { "id": "f_addr", "type": "long_text", "label": "Mailing address", "required": true },
+              { "id": "f_phone", "type": "short_text", "label": "Mobile phone", "required": true },
+              { "id": "f_email", "type": "short_text", "label": "Email", "required": false },
+              { "id": "f_lang", "type": "dropdown", "label": "Preferred language", "required": false, "options": ["English", "Spanish", "Other"] }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "00000001-0000-4000-8000-000000000007",
+      "slug": "insurance_information",
+      "title": "Insurance information",
+      "category": "Insurance",
+      "description": "Insurance card details and coverage basics for billing coordination.",
+      "is_required": false,
+      "content": {
+        "disclaimer": "Draft template — review and customize before clinical/legal use.",
+        "meta": { "estimated_minutes": 12 },
+        "placeholders": { "practice_logo": false, "therapist_info": false, "signature_area": false, "footer_disclaimer": false, "contact_details": false },
+        "sections": [
+          {
+            "id": "sec_ins",
+            "title": "Coverage",
+            "description": "",
+            "fields": [
+              { "id": "f_block", "type": "insurance_info_block", "label": "Insurance details", "required": true },
+              { "id": "f_ack", "type": "checkbox", "label": "I attest the information above is accurate to the best of my knowledge.", "required": true }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "00000001-0000-4000-8000-000000000008",
+      "slug": "emergency_contact",
+      "title": "Emergency contact",
+      "category": "Emergency / Safety",
+      "description": "Emergency contacts and safety-relevant information for care coordination.",
+      "is_required": true,
+      "content": {
+        "disclaimer": "Draft template — review and customize before clinical/legal use.",
+        "meta": { "estimated_minutes": 8 },
+        "placeholders": { "practice_logo": false, "therapist_info": false, "signature_area": false, "footer_disclaimer": false, "contact_details": false },
+        "sections": [
+          {
+            "id": "sec_ec",
+            "title": "Emergency contacts",
+            "description": "",
+            "fields": [
+              { "id": "f_ec", "type": "emergency_contact_block", "label": "Primary and secondary contacts", "required": true },
+              { "id": "f_crisis", "type": "long_text", "label": "Helpful crisis or safety context (optional)", "required": false }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "00000001-0000-4000-8000-000000000009",
+      "slug": "financial_responsibility",
+      "title": "Financial responsibility agreement",
+      "category": "Billing / Payment",
+      "description": "Acknowledgement of fees, insurance role, and client responsibility for balances.",
+      "is_required": false,
+      "content": {
+        "disclaimer": "Draft template — review and customize before clinical/legal use.",
+        "meta": { "estimated_minutes": 6 },
+        "placeholders": { "practice_logo": true, "therapist_info": true, "signature_area": true, "footer_disclaimer": true, "contact_details": true },
+        "sections": [
+          {
+            "id": "sec_fin",
+            "title": "Financial agreement",
+            "description": "",
+            "fields": [
+              { "id": "f_fees", "type": "checkbox", "label": "I received and understand the fee schedule and billing practices.", "required": true },
+              { "id": "f_ins", "type": "checkbox", "label": "I understand insurance is not a guarantee of payment and I am responsible for balances.", "required": true },
+              { "id": "f_ack", "type": "signature_ack", "label": "I agree to the financial terms described.", "required": true }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "00000001-0000-4000-8000-00000000000a",
+      "slug": "cancellation_no_show_policy",
+      "title": "Cancellation / no-show policy",
+      "category": "Practice Policies",
+      "description": "Practice policy for late cancellations, no-shows, and rescheduling.",
+      "is_required": false,
+      "content": {
+        "disclaimer": "Draft template — review and customize before clinical/legal use.",
+        "meta": { "estimated_minutes": 4 },
+        "placeholders": { "practice_logo": true, "therapist_info": true, "signature_area": true, "footer_disclaimer": true, "contact_details": true },
+        "sections": [
+          {
+            "id": "sec_can",
+            "title": "Policy acknowledgement",
+            "description": "",
+            "fields": [
+              { "id": "f_read", "type": "checkbox", "label": "I received the cancellation and no-show policy.", "required": true },
+              { "id": "f_ack", "type": "signature_ack", "label": "I agree to the policy terms.", "required": true }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "00000001-0000-4000-8000-00000000000b",
+      "slug": "release_of_information",
+      "title": "Release of information (ROI)",
+      "category": "Releases",
+      "description": "Authorize disclosure of protected information to named recipients for defined purposes.",
+      "is_required": false,
+      "content": {
+        "disclaimer": "Draft template — review and customize before clinical/legal use.",
+        "meta": { "estimated_minutes": 9 },
+        "placeholders": { "practice_logo": true, "therapist_info": true, "signature_area": true, "footer_disclaimer": true, "contact_details": true },
+        "sections": [
+          {
+            "id": "sec_roi",
+            "title": "Authorization",
+            "description": "",
+            "fields": [
+              { "id": "f_to", "type": "long_text", "label": "Release information to (name / organization / address)", "required": true },
+              { "id": "f_purpose", "type": "short_text", "label": "Purpose of disclosure", "required": true },
+              { "id": "f_scope", "type": "dropdown", "label": "Information to disclose", "required": true, "options": ["Entire record", "Treatment summary only", "Dates of service only", "Other (describe in notes)"] },
+              { "id": "f_exp", "type": "date", "label": "Expiration date (optional)", "required": false },
+              { "id": "f_ack", "type": "signature_ack", "label": "I authorize the release described above.", "required": true }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "00000001-0000-4000-8000-00000000000c",
+      "slug": "intake_questionnaire",
+      "title": "Intake questionnaire",
+      "category": "Other",
+      "description": "Brief presenting concerns, goals, and history placeholders for first sessions.",
+      "is_required": false,
+      "content": {
+        "disclaimer": "Draft template — review and customize before clinical/legal use.",
+        "meta": { "estimated_minutes": 15 },
+        "placeholders": { "practice_logo": false, "therapist_info": false, "signature_area": false, "footer_disclaimer": false, "contact_details": false },
+        "sections": [
+          {
+            "id": "sec_int",
+            "title": "Clinical intake",
+            "description": "Answer as you are comfortable; your clinician will follow up.",
+            "fields": [
+              { "id": "f_present", "type": "long_text", "label": "What brings you in right now?", "required": true },
+              { "id": "f_goals", "type": "long_text", "label": "Hopes or goals for therapy", "required": false },
+              { "id": "f_prior", "type": "yes_no", "label": "Have you been in therapy before?", "required": true },
+              { "id": "f_meds", "type": "long_text", "label": "Current medications (optional)", "required": false }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "00000001-0000-4000-8000-00000000000d",
+      "slug": "communication_consent",
+      "title": "Communication consent",
+      "category": "Communication",
+      "description": "Preferred channels for scheduling and clinical communication and associated risks.",
+      "is_required": false,
+      "content": {
+        "disclaimer": "Draft template — review and customize before clinical/legal use.",
+        "meta": { "estimated_minutes": 5 },
+        "placeholders": { "practice_logo": true, "therapist_info": true, "signature_area": true, "footer_disclaimer": true, "contact_details": true },
+        "sections": [
+          {
+            "id": "sec_com",
+            "title": "Communication preferences",
+            "description": "",
+            "fields": [
+              { "id": "f_ok_sms", "type": "checkbox", "label": "I consent to appointment reminders by text.", "required": false },
+              { "id": "f_ok_email", "type": "checkbox", "label": "I consent to non-urgent messages by email.", "required": false },
+              { "id": "f_risk", "type": "checkbox", "label": "I understand email/text are not fully confidential.", "required": true },
+              { "id": "f_ack", "type": "signature_ack", "label": "I acknowledge the communication options I selected.", "required": true }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "00000001-0000-4000-8000-00000000000e",
+      "slug": "good_faith_estimate_ack",
+      "title": "Good faith estimate acknowledgement",
+      "category": "Billing / Payment",
+      "description": "Acknowledgement related to uninsured / self-pay good faith estimates where applicable.",
+      "is_required": false,
+      "content": {
+        "disclaimer": "Draft template — review and customize before clinical/legal use.",
+        "meta": { "estimated_minutes": 5 },
+        "placeholders": { "practice_logo": true, "therapist_info": true, "signature_area": true, "footer_disclaimer": true, "contact_details": true },
+        "sections": [
+          {
+            "id": "sec_gfe",
+            "title": "Estimate acknowledgement",
+            "description": "",
+            "fields": [
+              { "id": "f_recv", "type": "checkbox", "label": "I received a good faith estimate as required for my situation.", "required": true },
+              { "id": "f_quest", "type": "long_text", "label": "Questions (optional)", "required": false },
+              { "id": "f_ack", "type": "signature_ack", "label": "I acknowledge receipt.", "required": true }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "00000001-0000-4000-8000-00000000000f",
+      "slug": "clinical_intake",
+      "title": "Clinical intake",
+      "category": "Intake",
+      "description": "Presenting concerns, symptoms, safety screening, health and social context, and attestation for onboarding.",
+      "is_required": false,
+      "content": {
+        "disclaimer": "Draft template — not a crisis assessment. If you are in immediate danger, call 911 or your local emergency number. Review and customize fields before clinical use.",
+        "meta": { "estimated_minutes": 20 },
+        "placeholders": { "practice_logo": false, "therapist_info": false, "signature_area": true, "footer_disclaimer": true, "contact_details": false },
+        "sections": [
+          {
+            "id": "sec_focus",
+            "title": "Reason for visit",
+            "description": "Answer as you are comfortable; your clinician will follow up in session.",
+            "fields": [
+              { "id": "f_present", "type": "long_text", "label": "What brings you in right now? (main concerns or changes)", "required": true },
+              { "id": "f_goals", "type": "long_text", "label": "Hopes or goals for care", "required": false },
+              { "id": "f_prior_out", "type": "yes_no", "label": "Have you had outpatient therapy or counseling before?", "required": true },
+              { "id": "f_prior_in", "type": "yes_no", "label": "Have you ever been hospitalized for mental health or substance use?", "required": true }
+            ]
+          },
+          {
+            "id": "sec_symptoms",
+            "title": "Symptoms and daily life",
+            "description": "",
+            "fields": [
+              { "id": "f_mood", "type": "long_text", "label": "How have you been feeling emotionally lately?", "required": false },
+              { "id": "f_anxiety", "type": "dropdown", "label": "Nervousness, worry, or panic", "required": false, "options": ["Not a problem", "Mild", "Moderate", "Severe", "Prefer not to say"] },
+              { "id": "f_sleep", "type": "dropdown", "label": "Sleep lately", "required": false, "options": ["Mostly fine", "Some trouble", "Often poor", "Prefer not to say"] },
+              { "id": "f_appetite", "type": "dropdown", "label": "Appetite / eating", "required": false, "options": ["Normal", "Increased", "Decreased", "Variable", "Prefer not to say"] },
+              { "id": "f_function", "type": "long_text", "label": "Impact on work, school, relationships, or self-care (optional)", "required": false }
+            ]
+          },
+          {
+            "id": "sec_safety",
+            "title": "Safety",
+            "description": "These questions help your team plan safe care. They do not replace emergency services.",
+            "fields": [
+              { "id": "f_si", "type": "yes_no", "label": "In the past two weeks, have you had thoughts of hurting yourself or that you would be better off dead?", "required": true },
+              { "id": "f_hi", "type": "yes_no", "label": "Have you had thoughts of hurting someone else?", "required": true },
+              { "id": "f_safe_ctx", "type": "long_text", "label": "Anything else we should know about your safety or recent crises (optional)", "required": false }
+            ]
+          },
+          {
+            "id": "sec_health",
+            "title": "Health and substances",
+            "description": "",
+            "fields": [
+              { "id": "f_meds", "type": "long_text", "label": "Current medications and doses (or write \"None\")", "required": false },
+              { "id": "f_allergies", "type": "short_text", "label": "Allergies to medications (or \"None known\")", "required": false },
+              { "id": "f_substances", "type": "long_text", "label": "Alcohol, cannabis, or other substance use in the past year (optional)", "required": false }
+            ]
+          },
+          {
+            "id": "sec_context",
+            "title": "Support and context",
+            "description": "",
+            "fields": [
+              { "id": "f_living", "type": "short_text", "label": "Living situation (who you live with / brief housing note)", "required": false },
+              { "id": "f_support", "type": "long_text", "label": "People or resources that support you (optional)", "required": false }
+            ]
+          },
+          {
+            "id": "sec_ack",
+            "title": "Review and sign",
+            "description": "",
+            "fields": [
+              { "id": "f_accurate", "type": "checkbox", "label": "The information I provided is accurate to the best of my knowledge.", "required": true },
+              { "id": "f_ack", "type": "signature_ack", "label": "I acknowledge the above.", "required": true }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "packets": [
+    {
+      "id": "00000002-0000-4000-8000-000000000001",
+      "title": "Adult Intake Packet",
+      "description": "A curated set of common adult onboarding documents. Duplicate or trim to match your practice workflow.",
+      "template_slugs": [
+        "consent_for_treatment",
+        "hipaa_acknowledgement",
+        "demographics",
+        "clinical_intake",
+        "insurance_information",
+        "financial_responsibility",
+        "telehealth_consent"
+      ]
+    }
+  ]
+}

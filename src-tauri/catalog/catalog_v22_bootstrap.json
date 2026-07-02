@@ -1,0 +1,417 @@
+{
+  "templates": [
+    {
+      "id": "00000001-0000-4000-8000-000000000010",
+      "slug": "neurodivergent_affirming_intake",
+      "title": "Neurodivergent-affirming intake",
+      "category": "Intake",
+      "description": "Warm, low-demand guided intake with accessibility, masking, executive function, and goals. Designed for neurodivergent-affirming care.",
+      "is_required": false,
+      "content": {
+        "disclaimer": "Draft template — not a crisis assessment. If you are in immediate danger, call your local emergency number. You can skip any question. Review and customize before clinical use.",
+        "meta": {
+          "estimated_minutes": 35,
+          "guided_intake": true,
+          "nd_microcopy": true
+        },
+        "placeholders": {
+          "practice_logo": false,
+          "therapist_info": false,
+          "signature_area": false,
+          "footer_disclaimer": true,
+          "contact_details": false
+        },
+        "sections": [
+          {
+            "id": "nd_welcome",
+            "title": "Welcome",
+            "description": "There are no perfect answers. You can skip anything you do not want to answer. Bullet points are completely okay. You do not need to explain everything perfectly. You are allowed to say “I don’t know.”",
+            "optional": false,
+            "fields": [
+              {
+                "id": "nd_welcome_ready",
+                "type": "checkbox",
+                "label": "I’ve read the note above and I’m ready when I am (optional checkbox — no wrong choice).",
+                "required": false,
+                "helperText": "Checking or not checking is equally fine."
+              }
+            ]
+          },
+          {
+            "id": "nd_basic",
+            "title": "Basic information",
+            "description": "Share only what feels right. Legal or charting names can differ from what you use day to day.",
+            "optional": false,
+            "fields": [
+              {
+                "id": "nd_legal_name",
+                "type": "short_text",
+                "label": "Legal or charting name (if comfortable)",
+                "required": false,
+                "helperText": "Leave blank if you prefer to discuss in session."
+              },
+              {
+                "id": "nd_preferred_name",
+                "type": "short_text",
+                "label": "Name you want us to use",
+                "required": false
+              },
+              {
+                "id": "nd_email",
+                "type": "email",
+                "label": "Email (optional)",
+                "required": false
+              },
+              {
+                "id": "nd_phone",
+                "type": "phone",
+                "label": "Phone (optional)",
+                "required": false
+              },
+              {
+                "id": "nd_dob",
+                "type": "date",
+                "label": "Date of birth (optional)",
+                "required": false
+              }
+            ]
+          },
+          {
+            "id": "nd_identity",
+            "title": "Identity & neurotype",
+            "description": "Labels are tools, not boxes. Use what fits today; you can change your mind anytime.",
+            "optional": false,
+            "fields": [
+              {
+                "id": "nd_gender",
+                "type": "long_text",
+                "label": "Gender identity / expression (free text, bullets welcome)",
+                "required": false
+              },
+              {
+                "id": "nd_neurotype",
+                "type": "dropdown",
+                "label": "How do you describe your neurotype right now?",
+                "required": false,
+                "options": [
+                  "Autistic",
+                  "ADHD",
+                  "AuDHD",
+                  "Dyslexic / learning difference",
+                  "Other or multiple",
+                  "Exploring / unsure",
+                  "Prefer not to say"
+                ]
+              },
+              {
+                "id": "nd_neurotype_detail",
+                "type": "long_text",
+                "label": "Anything else you want us to know about your brain or identity (optional)",
+                "required": false
+              }
+            ]
+          },
+          {
+            "id": "nd_access",
+            "title": "Accessibility & nervous system needs",
+            "description": "This helps us reduce demand in the room. If you’re not sure yet, that’s okay.",
+            "optional": false,
+            "fields": [
+              {
+                "id": "nd_sensory",
+                "type": "long_text",
+                "label": "Sensory preferences or sensitivities (light, sound, smell, touch, space, etc.)",
+                "required": false
+              },
+              {
+                "id": "nd_comm",
+                "type": "long_text",
+                "label": "Communication preferences (pace, literal language, written follow-ups, etc.)",
+                "required": false
+              },
+              {
+                "id": "nd_accommodations",
+                "type": "tag_multiselect",
+                "label": "Things that often help (tap any that apply)",
+                "required": false,
+                "options": [
+                  "Agenda at start",
+                  "Written recap after session",
+                  "Camera optional sometimes",
+                  "Breaks if sessions run long",
+                  "Low-demand check-ins",
+                  "Stimming welcome",
+                  "Fidgets welcome",
+                  "Extra time to respond",
+                  "Clear expectations in writing"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "nd_presenting",
+            "title": "Presenting concerns",
+            "description": "A rough sketch is enough.",
+            "optional": false,
+            "fields": [
+              {
+                "id": "nd_present_main",
+                "type": "long_text",
+                "label": "What feels hardest or most stuck lately?",
+                "required": false
+              },
+              {
+                "id": "nd_present_duration",
+                "type": "short_text",
+                "label": "Roughly how long has this been going on? (optional)",
+                "required": false
+              },
+              {
+                "id": "nd_overwhelm",
+                "type": "scale_10",
+                "label": "Overall overwhelm this week (0 = calm, 10 = max)",
+                "required": false,
+                "helperText": "A guess is fine. You can leave at 0 if unsure."
+              }
+            ]
+          },
+          {
+            "id": "nd_masking",
+            "title": "Masking & burnout",
+            "description": "Many neurodivergent people learn to hide traits to stay safe. That costs energy.",
+            "optional": false,
+            "fields": [
+              {
+                "id": "nd_mask_often",
+                "type": "yes_no",
+                "label": "Do you often mask or camouflage at work, school, or socially?",
+                "required": false
+              },
+              {
+                "id": "nd_mask_detail",
+                "type": "long_text",
+                "label": "If you want, say more about masking or burnout (optional)",
+                "required": false
+              }
+            ]
+          },
+          {
+            "id": "nd_exec",
+            "title": "Executive function & daily life",
+            "description": "Optional section — skip entirely if this feels like too much right now.",
+            "optional": true,
+            "fields": [
+              {
+                "id": "nd_exec_hard",
+                "type": "long_text",
+                "label": "Tasks that tend to pile up or feel impossible (bullets welcome)",
+                "required": false
+              },
+              {
+                "id": "nd_exec_appts",
+                "type": "checkbox",
+                "label": "Scheduling / appointments are a frequent bottleneck",
+                "required": false
+              },
+              {
+                "id": "nd_exec_email",
+                "type": "checkbox",
+                "label": "Email or messages pile up easily",
+                "required": false
+              },
+              {
+                "id": "nd_exec_home",
+                "type": "checkbox",
+                "label": "Home care (dishes, laundry, trash) often slips",
+                "required": false
+              }
+            ]
+          },
+          {
+            "id": "nd_trauma",
+            "title": "Trauma & safety",
+            "description": "Share only what supports your care. We will not use this against you.",
+            "optional": false,
+            "fields": [
+              {
+                "id": "nd_topics_avoid",
+                "type": "long_text",
+                "label": "Topics, words, or approaches you want us to avoid or handle gently",
+                "required": false
+              },
+              {
+                "id": "nd_safety_recent",
+                "type": "yes_no",
+                "label": "In the past two weeks, have you had thoughts of hurting yourself or that you’d be better off dead?",
+                "required": false
+              },
+              {
+                "id": "nd_safety_ctx",
+                "type": "long_text",
+                "label": "Anything else about safety we should know (optional)",
+                "required": false
+              }
+            ]
+          },
+          {
+            "id": "nd_therapy_hist",
+            "title": "Therapy experiences & preferences",
+            "description": "Past therapy can be great, neutral, or harmful. Your pacing matters.",
+            "optional": false,
+            "fields": [
+              {
+                "id": "nd_therapy_past",
+                "type": "long_text",
+                "label": "Past therapy: what helped, what hurt, or what you’d never repeat (optional)",
+                "required": false
+              },
+              {
+                "id": "nd_therapy_structure",
+                "type": "dropdown",
+                "label": "Structure preference",
+                "required": false,
+                "options": [
+                  "More structured (clear steps)",
+                  "More open (room to wander)",
+                  "A mix",
+                  "I don’t know yet"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "nd_strengths",
+            "title": "Strengths & interests",
+            "description": "Optional — skip if naming strengths feels hard today.",
+            "optional": true,
+            "fields": [
+              {
+                "id": "nd_interest_tags",
+                "type": "tag_multiselect",
+                "label": "Interests or sparks (tap any)",
+                "required": false,
+                "options": [
+                  "Art / music",
+                  "Nature",
+                  "Tech / games",
+                  "Justice / advocacy",
+                  "Movement",
+                  "Learning deep dives",
+                  "Caregiving",
+                  "Humor / play"
+                ]
+              },
+              {
+                "id": "nd_strengths_text",
+                "type": "long_text",
+                "label": "Strengths, passions, or things you’re proud of (optional)",
+                "required": false
+              }
+            ]
+          },
+          {
+            "id": "nd_goals",
+            "title": "Therapy goals",
+            "description": "Goals can be tiny. “Survive the week” counts.",
+            "optional": false,
+            "fields": [
+              {
+                "id": "nd_goals_text",
+                "type": "long_text",
+                "label": "Hopes for therapy — even one sentence or bullet list",
+                "required": false
+              }
+            ]
+          },
+          {
+            "id": "nd_checkout",
+            "title": "Final check-out",
+            "description": "You made it. Thank you for sharing what you could.",
+            "optional": false,
+            "fields": [
+              {
+                "id": "nd_accurate",
+                "type": "checkbox",
+                "label": "What I wrote is accurate to the best of my knowledge (including “I don’t know” answers).",
+                "required": true
+              },
+              {
+                "id": "nd_closing",
+                "type": "long_text",
+                "label": "Anything you want your clinician to read first (optional)",
+                "required": false
+              },
+              {
+                "id": "nd_ack",
+                "type": "signature_ack",
+                "label": "I acknowledge I have reviewed this intake and I am ready to continue care.",
+                "required": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "00000001-0000-4000-8000-000000000011",
+      "slug": "practice_policies_ack",
+      "title": "Practice policies acknowledgement",
+      "category": "Practice Policies",
+      "description": "Short acknowledgement that practice policies were received. Customize policy text elsewhere in your workflow.",
+      "is_required": false,
+      "content": {
+        "disclaimer": "Draft template — attach or link your actual policies outside this form as required by your practice.",
+        "meta": { "estimated_minutes": 3 },
+        "placeholders": {
+          "practice_logo": true,
+          "therapist_info": true,
+          "signature_area": true,
+          "footer_disclaimer": true,
+          "contact_details": true
+        },
+        "sections": [
+          {
+            "id": "sec_pol",
+            "title": "Policies",
+            "description": "",
+            "fields": [
+              {
+                "id": "f_recv",
+                "type": "checkbox",
+                "label": "I received the practice policies applicable to my care (including cancellation, fees, and communication expectations, as provided by my clinician).",
+                "required": true
+              },
+              {
+                "id": "f_ack",
+                "type": "signature_ack",
+                "label": "I acknowledge the above.",
+                "required": true
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "packets": [
+    {
+      "id": "00000002-0000-4000-8000-000000000002",
+      "title": "Neurodivergent-affirming intake packet",
+      "description": "Guided ND-affirming intake plus common consent and onboarding forms. Duplicate and trim to match your practice.",
+      "template_slugs": [
+        "neurodivergent_affirming_intake",
+        "consent_for_treatment",
+        "hipaa_acknowledgement",
+        "telehealth_consent",
+        "emergency_contact",
+        "demographics",
+        "insurance_information",
+        "payment_card_authorization",
+        "communication_consent",
+        "ai_disclosure_consent",
+        "practice_policies_ack",
+        "release_of_information"
+      ]
+    }
+  ]
+}

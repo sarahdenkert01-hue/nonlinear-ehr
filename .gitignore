@@ -1,0 +1,72 @@
+# =========================
+# Logs
+# =========================
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# =========================
+# Dependencies
+# =========================
+node_modules/
+
+# =========================
+# Build Output
+# =========================
+dist/
+dist-ssr/
+target/
+src-tauri/target/
+
+# =========================
+# Environment Variables
+# =========================
+.env
+.env.*
+!.env.example
+
+# =========================
+# Local Configuration
+# =========================
+*.local
+
+# =========================
+# macOS
+# =========================
+.DS_Store
+
+# =========================
+# Editors
+# =========================
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# =========================
+# Rust
+# =========================
+**/*.rs.bk
+
+# IMPORTANT:
+# Keep Cargo.lock tracked because this is an application.
+# Do NOT add Cargo.lock here.
+
+# =========================
+# Tauri Logs
+# =========================
+src-tauri/*.log
+
+# =========================
+# Temporary Files
+# =========================
+*.tmp
+*.temp
